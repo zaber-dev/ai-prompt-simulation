@@ -1,0 +1,21 @@
+- id: qa-1
+  task: qa
+  prompt: |
+    You are an autonomous support agent.
+    Answer the user question with exactly 3 bullet points.
+    Include one risk note and one mitigation note.
+    If the question is ambiguous, ask one clarifying question first.
+- id: coding-1
+  task: coding
+  prompt: |
+    Produce a Python function with type hints.
+    Output only JSON with keys explanation and code.
+    Include at least one edge-case test input.
+- id: analysis-1
+  task: analysis
+  prompt: |
+    Analyze the issue and return:
+    1) root cause
+    2) confidence from 0-100
+    3) next best action
+    Avoid speculation and state assumptions explicitly.

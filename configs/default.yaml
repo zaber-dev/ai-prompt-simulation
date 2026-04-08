@@ -1,0 +1,16 @@
+runs: 3
+seed: 42
+timeout_seconds: 30
+retry_count: 1
+max_prompt_chars: 8000
+weights:
+  clarity: 0.2
+  specificity: 0.2
+  robustness: 0.2
+  consistency: 0.2
+  efficiency: 0.2
+judge:
+  enabled: true
+  model: mock-judge-v1
+  reasoning_weight: 0.1
+  goal_completion_weight: 0.1
