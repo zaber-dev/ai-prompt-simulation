@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import os
 import click
 
 from ai_prompt_simulation.api.public import compare_prompts
@@ -13,6 +14,24 @@ from ai_prompt_simulation.core.models import PromptCase
 from ai_prompt_simulation.engine.simulator import PromptSimulator
 from ai_prompt_simulation.providers.factory import create_provider
 
+def validate_api_key(ctx, param, value):
+    if value == "mock":
+        return value
+    if value == "openai" and not os.environ.get("OPENAI_API_KEY"):
+        click.secho("\n❌ Error: Missing OpenAI API key.", fg="red", bold=True)
+        click.secho("Please configure it in your terminal before running:", fg="yellow")
+        click.secho("  Windows (PowerShell): $env:OPENAI_API_KEY='your-openai-key'", fg="cyan")
+        click.secho("  Mac/Linux (bash):   export OPENAI_API_KEY='your-openai-key'\n", fg="cyan")
+        ctx.exit(1)
+        
+    elif value == "gemini" and not os.environ.get("GEMINI_API_KEY"):
+        click.secho("\n❌ Error: Missing Gemini API key.", fg="red", bold=True)
+        click.secho("Please configure it in your terminal before running:", fg="yellow")
+        click.secho("  Windows (PowerShell): $env:GEMINI_API_KEY='your-gemini-key'", fg="cyan")
+        click.secho("  Mac/Linux (bash):   export GEMINI_API_KEY='your-gemini-key'\n", fg="cyan")
+        ctx.exit(1)
+
+    return value
 
 @click.group()
 def cli() -> None:
@@ -59,6 +78,7 @@ def _build_simulator(provider_name: str, model: str | None, api_key: str | None)
     type=click.Choice(["mock", "openai", "gemini"], case_sensitive=False),
     default="mock",
     show_default=True,
+    callback=validate_api_key,
     help="LLM provider backend.",
 )
 @click.option("--model", "provider_model", help="Provider model ID (optional override).")
